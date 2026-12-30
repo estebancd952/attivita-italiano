@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rita Levi-Montalcini: la vita e il presente storico (A2.2)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              navy: '#1e3a5f',
+              navyLight: '#2c4f7c',
+              teal: '#0d9488',
+              tealLight: '#14b8a6',
+              cream: '#f8fafc',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+
+    /* Smooth fade transitions for pages */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Time expression clickable spans in Page 4 */
+    .time-token {
+      cursor: pointer;
+      padding: 1px 4px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      border-bottom: 1.5px dashed transparent;
+    }
+    .time-token:hover {
+      background-color: #e2e8f0;
+    }
+    .time-token.found-data {
+      background-color: #dbeafe;
+      color: #1e40af;
+      font-weight: 600;
+      border-bottom-color: #3b82f6;
+    }
+    .time-token.found-eta {
+      background-color: #d1fae5;
+      color: #065f46;
+      font-weight: 600;
+      border-bottom-color: #10b981;
+    }
+    .time-token.found-vita {
+      background-color: #ede9fe;
+      color: #5b21b6;
+      font-weight: 600;
+      border-bottom-color: #8b5cf6;
+    }
+    .time-token.found-periodo {
+      background-color: #ffedd5;
+      color: #9a3412;
+      font-weight: 600;
+      border-bottom-color: #f97316;
+    }
+    .time-token.found-dopo {
+      background-color: #fee2e2;
+      color: #991b1b;
+      font-weight: 600;
+      border-bottom-color: #ef4444;
+    }
+
+    /* Responsive Video Wrapper */
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 1rem;
+      background-color: #0f172a;
+    }
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Custom Scrollbar for student tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Print Styles: Only print the active page + student header */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-header {
+        display: block !important;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid #1e3a5f;
+      }
+      .page-section {
+        display: none !important;
+      }
+      .page-section.active {
+        display: block !important;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+        box-shadow: none !important;
+      }
+      textarea, input, select {
+        border: 1px solid #94a3b8 !important;
+        background: #ffffff !important;
+      }
+      details {
+        display: block !important;
+      }
+      @page {
+        margin: 14mm;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- PRINT-ONLY HEADER -->
+  <div id="print-header" class="hidden">
+    <div class="flex justify-between items-end">
+      <div>
+        <h1 class="text-xl font-bold text-[#1e3a5f]">Rita Levi-Montalcini: la vita e il presente storico (A2.2)</h1>
+        <p class="text-sm text-slate-600" id="print-page-title">Pagina</p>
+      </div>
+      <div class="text-right text-sm">
+        <p class="font-semibold text-slate-800">Studente: <span id="print-student-name">Studente 1</span></p>
+        <p class="text-slate-500">Data: <span id="print-date"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP HEADER: Student Profiles & Sound Toggle -->
+  <header class="bg-[#1e3a5f] text-white sticky top-0 z-40 shadow-md no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#0d9488] flex items-center justify-center font-bold text-lg shadow-inner">
+            R
+          </div>
+          <div>
+            <div class="font-bold text-sm sm:text-base leading-tight tracking-tight">Rita Levi-Montalcini</div>
+            <div class="text-[11px] text-teal-200 font-medium">Unità didattica Italiano L2 • Livello A2.2</div>
+          </div>
+        </div>
+
+        <!-- Sound Toggle -->
+        <div class="flex items-center gap-2">
+          <button id="sound-toggle-btn" onclick="toggleSound()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium transition">
+            <span id="sound-icon">🔊</span>
+            <span id="sound-label">Audio ON</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Tabs Bar -->
+      <div class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="student-tabs-container">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Page Navigation Bar -->
+    <nav class="bg-[#162d4a] border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 flex items-center gap-1 overflow-x-auto no-scrollbar py-2" id="page-nav-container">
+        <!-- Rendered by JS -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- Page Action Bar (PDF & Reset) -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 no-print">
+      <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600">
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-teal-50 text-[#0d9488] font-semibold border border-teal-200" id="active-student-badge">
+          👤 Studente 1
+        </span>
+        <span class="hidden sm:inline text-slate-400">•</span>
+        <span class="hidden sm:inline" id="save-status">Salvataggio automatico attivo</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="downloadCurrentPagePDF()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-[#1e3a5f] border border-slate-200 text-xs sm:text-sm font-semibold shadow-sm transition">
+          <span>📄</span> Scarica questa pagina (PDF)
+        </button>
+        <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-semibold transition">
+          <span>🗑️</span> Cancella risposte
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PAGINA 0: PORTADA ("Cosa impariamo qui?")                 -->
+    <!-- ========================================================= -->
+    <section id="page-0" class="page-section active">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-br from-[#1e3a5f] via-[#244775] to-[#0d9488] text-white p-8 sm:p-12">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-teal-100 text-xs font-semibold tracking-wide uppercase mb-4">
+            Cosa impariamo qui?
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+            Rita Levi-Montalcini:<br class="hidden sm:inline" /> la vita e il presente storico
+          </h1>
+          <p class="text-teal-50 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Un percorso interattivo in italiano L2 pensato per studenti ispanofoni: esploreremo la vita straordinaria del Premio Nobel per la Medicina, le espressioni di tempo nelle biografie e l'uso del presente storico.
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-10 space-y-8">
+          <!-- Badges Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-3.5 items-start">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl shrink-0">🎯</div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Livello</div>
+                <div class="text-sm sm:text-base font-bold text-[#1e3a5f]">A2.2 (Elementare avanzato)</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-3.5 items-start">
+              <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-xl shrink-0">💬</div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Obiettivo comunicativo</div>
+                <div class="text-sm font-medium text-slate-700">Comprendere una biografia e raccontare tappe fondamentali di una vita.</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-3.5 items-start">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0">📐</div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Obiettivo grammaticale</div>
+                <div class="text-sm font-medium text-slate-700">Riconoscere e usare le <strong>espressioni di tempo</strong> e il <strong>presente storico</strong>.</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex gap-3.5 items-start">
+              <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl shrink-0">✍️</div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Attività finale</div>
+                <div class="text-sm font-medium text-slate-700">Scrivere una biografia (almeno <strong>150 parole</strong>).</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Link Card -->
+          <div class="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-[#0d9488] text-white flex items-center justify-center text-lg shrink-0">▶</div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-[#0d9488]">Video di riferimento (Geopop)</div>
+                <div class="text-sm font-semibold text-slate-800">
+                  Dall'embrione di pulcino al cervello umano: vita della scienziata premio nobel Rita Levi-Montalcini
+                </div>
+              </div>
+            </div>
+            <a href="https://www.youtube.com/watch?v=vS6fWUTuyYI" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-white text-[#0d9488] border border-teal-300 text-xs font-bold hover:bg-teal-100 transition no-print">
+              Apri su YouTube ↗
+            </a>
+          </div>
+
+          <!-- Global Progress Bar -->
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold text-[#1e3a5f]" id="global-progress-text">Progresso unità: 1 / 6 pagine visitate</span>
+              <span class="text-xs font-bold text-[#0d9488]" id="global-progress-pct">17%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+              <div id="global-progress-bar" class="h-full bg-gradient-to-r from-[#1e3a5f] to-[#0d9488] rounded-full transition-all duration-500" style="width: 17%;"></div>
+            </div>
+          </div>
+
+          <!-- Start Button -->
+          <div class="flex justify-center pt-2 no-print">
+            <button onclick="goToPage(1)" class="px-8 py-4 rounded-2xl bg-[#0d9488] hover:bg-teal-700 text-white font-bold text-base shadow-lg shadow-teal-600/20 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+              Inizia la lezione <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGINA 1: CALENTAMIENTO VISUAL                            -->
+    <!-- ========================================================= -->
+    <section id="page-1" class="page-section">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-2">Attività 1 • Prima di guardare</span>
+          <h2 class="text-2xl font-extrabold text-[#1e3a5f]">Osserva le immagini e fai delle ipotesi</h2>
+          <p class="text-slate-600 text-sm mt-1">Clicca su un'immagine per ingrandirla. Se hai bisogno di uno spunto, premi il pulsante <strong>«Pista»</strong> sotto ogni foto.</p>
+        </div>
+
+        <!-- 5 Images Grid (All visible at once) -->
+        <div id="warmup-images-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Hypotheses Textarea -->
+        <div class="pt-4 border-t border-slate-200 space-y-4">
+          <div>
+            <label for="warmup-notes" class="block text-sm font-bold text-[#1e3a5f] mb-1.5">
+              Scrivi le tue ipotesi sulla vita di questa scienziata:
+            </label>
+            <textarea id="warmup-notes" rows="4" oninput="saveWarmupData()" placeholder="Secondo me, questa donna è... Ha studiato... Ha vissuto durante..." class="w-full p-4 rounded-2xl border border-slate-300 focus:border-[#0d9488] focus:ring-2 focus:ring-teal-200 outline-none text-sm transition resize-y"></textarea>
+          </div>
+
+          <!-- 3 Favorite Hypotheses -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-sm font-bold text-[#1e3a5f]">⭐ Le mie ipotesi preferite (le riprenderemo nella Pagina 3!)</h3>
+              <span class="text-xs text-slate-500">Seleziona fino a 3 ipotesi da verificare con il video</span>
+            </div>
+            <div class="space-y-2.5" id="favorite-hypotheses-container">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGINA 2: LESSICO (2a, 2b, 2c)                            -->
+    <!-- ========================================================= -->
+    <section id="page-2" class="page-section space-y-8">
+
+      <!-- Attività 2a -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold mb-2">Attività 2a • Lessico contrastivo</span>
+            <h2 class="text-2xl font-extrabold text-[#1e3a5f]">Trasparenti, simili o diversi?</h2>
+            <p class="text-slate-600 text-sm mt-1">
+              1) Indica se l'espressione è <strong>Simile (S)</strong> o <strong>Diversa (D)</strong> rispetto allo spagnolo.<br />
+              2) Clicca su un'espressione a sinistra e poi sulla sua definizione a destra per abbinarle (ogni coppia avrà un <strong>colore diverso</strong>). Clicca su una coppia abbinata se vuoi annullarla.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <button onclick="reset2aMatches()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Annulla abbinamenti</button>
+            <button onclick="verify2a()" class="px-4 py-2 rounded-xl bg-[#0d9488] hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">Verifica 2a</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Left Column: Expressions + S/D Toggle -->
+          <div class="space-y-2.5" id="lex-2a-left">
+            <!-- Rendered by JS -->
+          </div>
+          <!-- Right Column: Definitions -->
+          <div class="space-y-2.5" id="lex-2a-right">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Feedback banner 2a -->
+        <div id="lex-2a-feedback" class="hidden p-4 rounded-2xl text-sm font-medium"></div>
+        <!-- Contrastive notes container -->
+        <div id="lex-2a-notes" class="hidden space-y-2 pt-2 border-t border-slate-100">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Note contrastive (Italiano vs. Spagnolo)</h3>
+          <div id="lex-2a-notes-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Attività 2b -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-2">Attività 2b • Occhio alle sfumature!</span>
+          <h2 class="text-xl font-extrabold text-[#1e3a5f]">Scegli l'opzione corretta (Italiano vs. Spagnolo)</h2>
+          <p class="text-slate-600 text-sm mt-1">Clicca sull'opzione giusta dentro la frase. Puoi premere <strong>«Perché?»</strong> per leggere la spiegazione.</p>
+        </div>
+
+        <div class="space-y-4" id="lex-2b-container">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Attività 2c -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold mb-2">Attività 2c • Senza banca di parole</span>
+            <h2 class="text-xl font-extrabold text-[#1e3a5f]">Completa le frasi</h2>
+            <p class="text-slate-600 text-sm mt-1">Scrivi la parola mancante dall'attività 2a (ricorda di coniugare i verbi al <strong>presente</strong> quando serve). Se hai un dubbio, premi <em>«Dammi la prima lettera»</em>.</p>
+          </div>
+          <button onclick="verify2c()" class="px-4 py-2 rounded-xl bg-[#0d9488] hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow-sm transition no-print">Verifica 2c</button>
+        </div>
+
+        <div class="space-y-3.5" id="lex-2c-container">
+          <!-- Rendered by JS -->
+        </div>
+        <div id="lex-2c-feedback" class="hidden p-4 rounded-2xl text-sm font-medium"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGINA 3: VIDEO E LINEA DEL TEMPO (Attività 3)            -->
+    <!-- ========================================================= -->
+    <section id="page-3" class="page-section space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold mb-2">Attività 3 • Durante la visione</span>
+          <h2 class="text-2xl font-extrabold text-[#1e3a5f]">La linea del tempo (in due parti)</h2>
+          <p class="text-slate-600 text-sm mt-1">
+            Il video è diviso in <strong>due parti</strong>. Attiva i sottotitoli in italiano e usa i pulsanti qui sotto: il video si fermerà automaticamente alla fine di ogni parte!
+          </p>
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <strong class="text-[#1e3a5f]">Parte 1:</strong> da <code>00:00:18</code> a <code>00:03:16</code> — <em>L'Italia, gli studi e la guerra</em>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <strong class="text-[#1e3a5f]">Parte 2:</strong> da <code>00:03:16</code> a <code>00:06:10</code> — <em>Gli Stati Uniti, la scoperta e gli ultimi anni</em>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reminder of Favorite Hypotheses from Page 1 -->
+        <div id="page3-hypotheses-reminder" class="hidden p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1.5">⭐ Le tue ipotesi preferite dalla Pagina 1 (controlla se sono vere!):</div>
+          <ul id="page3-hypotheses-list" class="list-disc list-inside text-sm text-amber-900 space-y-1"></ul>
+        </div>
+
+        <!-- YouTube Controls -->
+        <div class="flex flex-wrap items-center gap-3 no-print">
+          <button onclick="playVideoSegment(18, 196, 'Parte 1')" class="flex-1 sm:flex-none px-5 py-3 rounded-2xl bg-[#1e3a5f] hover:bg-[#2c4f7c] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <span>▶</span> Parte 1 (00:18 – 03:16)
+          </button>
+          <button onclick="playVideoSegment(196, 370, 'Parte 2')" class="flex-1 sm:flex-none px-5 py-3 rounded-2xl bg-[#0d9488] hover:bg-teal-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <span>▶</span> Parte 2 (03:16 – 06:10)
+          </button>
+          <button onclick="pauseVideo()" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+            ⏸ Pausa
+          </button>
+        </div>
+
+        <div id="video-status-banner" class="hidden px-4 py-2 rounded-xl bg-teal-50 text-[#0d9488] border border-teal-200 text-xs font-semibold"></div>
+
+        <!-- Embedded YouTube Player -->
+        <div class="video-container shadow-md no-print">
+          <div id="yt-player"></div>
+        </div>
+
+        <!-- PARTE 1 -->
+        <div class="pt-6 border-t border-slate-200 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-extrabold text-[#1e3a5f]">Parte 1 (00:00:18 – 00:03:16): L'Italia, gli studi e la guerra</h3>
+            <button onclick="verify3a()" class="px-4 py-2 rounded-xl bg-[#0d9488] hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition no-print">Verifica 3a</button>
+          </div>
+
+          <!-- 3a Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-[#1e3a5f]">
+                  <th class="p-3 text-left rounded-tl-xl font-bold w-24">Anno</th>
+                  <th class="p-3 text-left rounded-tr-xl font-bold">Evento nella vita di Rita</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-3 font-bold text-[#1e3a5f]">1909</td>
+                  <td class="p-3">Rita <strong>nasce</strong> a Torino con la sua sorella gemella Paola.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-[#1e3a5f]">1930</td>
+                  <td class="p-3">
+                    Si <strong>iscrive</strong> alla facoltà di
+                    <input type="text" id="t3a-medicina" oninput="saveVideoInputs()" class="mx-1 px-2.5 py-1 w-32 rounded-lg border border-slate-300 text-sm focus:border-[#0d9488] outline-none" placeholder="facoltà..." />
+                    all'Università di Torino.
+                    <button id="replay-3a-1" onclick="jumpToSecond(40)" class="hidden ml-2 px-2 py-0.5 rounded bg-teal-100 text-[#0d9488] text-xs font-bold no-print">▶ Riascolta 00:40</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-[#1e3a5f]">1938</td>
+                  <td class="p-3">
+                    Le leggi razziali la obbligano a emigrare in
+                    <input type="text" id="t3a-belgio" oninput="saveVideoInputs()" class="mx-1 px-2.5 py-1 w-32 rounded-lg border border-slate-300 text-sm focus:border-[#0d9488] outline-none" placeholder="paese..." />.
+                    <button id="replay-3a-2" onclick="jumpToSecond(88)" class="hidden ml-2 px-2 py-0.5 rounded bg-teal-100 text-[#0d9488] text-xs font-bold no-print">▶ Riascolta 01:28</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 3b Open Questions -->
+          <div class="space-y-4 pt-2">
+            <h4 class="text-sm font-bold text-[#1e3a5f]">3b. Rispondi brevemente (da 00:02:39 a 00:03:16)</h4>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <p class="text-sm font-semibold text-slate-800">1. Perché nel 1941 Rita e il professor Levi lasciano Torino?</p>
+              <textarea id="q3b-1" rows="2" oninput="saveVideoInputs()" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:border-[#0d9488] outline-none" placeholder="Scrivi la tua risposta..."></textarea>
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                <button onclick="reveal3Model('q3b-1')" class="px-3.5 py-1.5 rounded-lg bg-[#1e3a5f] text-white text-xs font-bold hover:bg-[#2c4f7c] transition">Verifica</button>
+                <button id="replay-q3b-1" onclick="jumpToSecond(159)" class="hidden px-3 py-1.5 rounded-lg bg-teal-100 text-[#0d9488] text-xs font-bold">▶ Riascolta questo punto (02:39)</button>
+              </div>
+              <div id="model-q3b-1" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                <strong>Risposta modello:</strong> A causa dei bombardamenti.
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <p class="text-sm font-semibold text-slate-800">2. Dove si nascondono nel 1943 durante l'occupazione nazista?</p>
+              <textarea id="q3b-2" rows="2" oninput="saveVideoInputs()" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:border-[#0d9488] outline-none" placeholder="Scrivi la tua risposta..."></textarea>
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                <button onclick="reveal3Model('q3b-2')" class="px-3.5 py-1.5 rounded-lg bg-[#1e3a5f] text-white text-xs font-bold hover:bg-[#2c4f7c] transition">Verifica</button>
+                <button id="replay-q3b-2" onclick="jumpToSecond(166)" class="hidden px-3 py-1.5 rounded-lg bg-teal-100 text-[#0d9488] text-xs font-bold">▶ Riascolta questo punto (02:46)</button>
+              </div>
+              <div id="model-q3b-2" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                <strong>Risposta modello:</strong> A Firenze.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PARTE 2 -->
+        <div class="pt-6 border-t border-slate-200 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-extrabold text-[#1e3a5f]">Parte 2 (00:03:16 – 00:06:10): Gli Stati Uniti, la scoperta e gli ultimi anni</h3>
+            <button onclick="verify3c()" class="px-4 py-2 rounded-xl bg-[#0d9488] hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition no-print">Verifica 3c</button>
+          </div>
+
+          <!-- 3c Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-[#1e3a5f]">
+                  <th class="p-3 text-left rounded-tl-xl font-bold w-24">Anno</th>
+                  <th class="p-3 text-left rounded-tr-xl font-bold">Evento nella vita di Rita</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-3 font-bold text-[#1e3a5f]">1947</td>
+                  <td class="p-3">
+                    <strong>Sale</strong> su una nave diretta a
+                    <input type="text" id="t3c-ny" oninput="saveVideoInputs()" class="mx-1 px-2.5 py-1 w-32 rounded-lg border border-slate-300 text-sm focus:border-[#0d9488] outline-none" placeholder="città..." />
+                    (USA).
+                    <button id="replay-3c-1" onclick="jumpToSecond(196)" class="hidden ml-2 px-2 py-0.5 rounded bg-teal-100 text-[#0d9488] text-xs font-bold no-print">▶ Riascolta 03:16</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3">
+                    <input type="text" id="t3c-1954" oninput="saveVideoInputs()" class="px-2 py-1 w-20 rounded-lg border border-slate-300 text-sm font-bold text-[#1e3a5f] focus:border-[#0d9488] outline-none" placeholder="anno" />
+                  </td>
+                  <td class="p-3">
+                    Insieme a Stanley Cohen <strong>riesce</strong> a isolare la proteina NGF.
+                    <button id="replay-3c-2" onclick="jumpToSecond(275)" class="hidden ml-2 px-2 py-0.5 rounded bg-teal-100 text-[#0d9488] text-xs font-bold no-print">▶ Riascolta 04:35</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-[#1e3a5f]">1986</td>
+                  <td class="p-3">
+                    A 77 anni <strong>vince</strong> il Premio
+                    <input type="text" id="t3c-nobel" oninput="saveVideoInputs()" class="mx-1 px-2.5 py-1 w-28 rounded-lg border border-slate-300 text-sm focus:border-[#0d9488] outline-none" placeholder="premio..." />
+                    per la medicina.
+                    <button id="replay-3c-3" onclick="jumpToSecond(338)" class="hidden ml-2 px-2 py-0.5 rounded bg-teal-100 text-[#0d9488] text-xs font-bold no-print">▶ Riascolta 05:38</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3">
+                    <input type="text" id="t3c-2012" oninput="saveVideoInputs()" class="px-2 py-1 w-20 rounded-lg border border-slate-300 text-sm font-bold text-[#1e3a5f] focus:border-[#0d9488] outline-none" placeholder="anno" />
+                  </td>
+                  <td class="p-3">
+                    <strong>Muore</strong> a 103 anni dopo essere stata anche senatrice della Repubblica.
+                    <button id="replay-3c-4" onclick="jumpToSecond(362)" class="hidden ml-2 px-2 py-0.5 rounded bg-teal-100 text-[#0d9488] text-xs font-bold no-print">▶ Riascolta 06:02</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 3d Open Questions -->
+          <div class="space-y-4 pt-2">
+            <h4 class="text-sm font-bold text-[#1e3a5f]">3d. Rispondi brevemente (da 00:05:47 a 00:06:02)</h4>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <p class="text-sm font-semibold text-slate-800">1. Che cosa succede a Rita quando ha 90 anni?</p>
+              <textarea id="q3d-1" rows="2" oninput="saveVideoInputs()" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:border-[#0d9488] outline-none" placeholder="Scrivi la tua risposta..."></textarea>
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                <button onclick="reveal3Model('q3d-1')" class="px-3.5 py-1.5 rounded-lg bg-[#1e3a5f] text-white text-xs font-bold hover:bg-[#2c4f7c] transition">Verifica</button>
+                <button id="replay-q3d-1" onclick="jumpToSecond(347)" class="hidden px-3 py-1.5 rounded-lg bg-teal-100 text-[#0d9488] text-xs font-bold">▶ Riascolta questo punto (05:47)</button>
+              </div>
+              <div id="model-q3d-1" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                <strong>Risposta modello:</strong> Diventa parzialmente cieca a causa di una maculopatia degenerativa.
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <p class="text-sm font-semibold text-slate-800">2. Che cosa inaugura nei primi anni 2000?</p>
+              <textarea id="q3d-2" rows="2" oninput="saveVideoInputs()" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:border-[#0d9488] outline-none" placeholder="Scrivi la tua risposta..."></textarea>
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                <button onclick="reveal3Model('q3d-2')" class="px-3.5 py-1.5 rounded-lg bg-[#1e3a5f] text-white text-xs font-bold hover:bg-[#2c4f7c] transition">Verifica</button>
+                <button id="replay-q3d-2" onclick="jumpToSecond(355)" class="hidden px-3 py-1.5 rounded-lg bg-teal-100 text-[#0d9488] text-xs font-bold">▶ Riascolta questo punto (05:55)</button>
+              </div>
+              <div id="model-q3d-2" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                <strong>Risposta modello:</strong> L'EBRI – European Brain Research Institute.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGINA 4: BIOGRAFIA E GRAMMATICA (4, 5a, 5b)              -->
+    <!-- ========================================================= -->
+    <section id="page-4" class="page-section space-y-8">
+
+      <!-- Attività 4 -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold mb-2">Attività 4 • Scopri la regola</span>
+            <h2 class="text-2xl font-extrabold text-[#1e3a5f]">Leggi la biografia e trova le espressioni di tempo</h2>
+            <p class="text-slate-600 text-sm mt-1">Fai clic direttamente sulle <strong>14 espressioni di tempo</strong> nascoste nel testo. Ogni categoria si illuminerà con un colore diverso!</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-[#1e3a5f] text-white font-bold text-sm shadow-sm" id="bio-counter">
+            Espressioni trovate: 0 / 14
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+          <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 border border-blue-200">🔵 Data esatta</span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">🟢 Età esatta</span>
+          <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 border border-purple-200">🟣 Periodo della vita</span>
+          <span class="px-2.5 py-1 rounded-full bg-orange-100 text-orange-800 border border-orange-200">🟠 Periodo di tempo</span>
+          <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-800 border border-red-200">🔴 Momento successivo</span>
+        </div>
+
+        <!-- Interactive Biography Text -->
+        <div id="bio-interactive-text" class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 leading-8 text-base space-y-4">
+          <p>
+            Rita Levi-Montalcini nasce a Torino
+            <span class="time-token" data-id="te1" data-cat="data">nel 1909</span>
+            insieme alla sua sorella gemella Paola.
+            <span class="time-token" data-id="te2" data-cat="vita">Da giovane</span>,
+            nonostante il padre non sia subito d'accordo, decide di iscriversi alla facoltà di Medicina.
+            <span class="time-token" data-id="te3" data-cat="eta">A 27 anni</span>
+            si laurea con il massimo dei voti, ma
+            <span class="time-token" data-id="te4" data-cat="dopo">dopo due anni</span>,
+            <span class="time-token" data-id="te5" data-cat="data">nel 1938</span>,
+            le leggi razziali fasciste interrompono i suoi studi ed è costretta a emigrare in Belgio.
+          </p>
+          <p>
+            Durante la guerra torna in Italia e allestisce un piccolo laboratorio dentro casa sua per continuare le sue ricerche.
+            <span class="time-token" data-id="te6" data-cat="data">Nel 1947</span>
+            sale su una nave diretta negli Stati Uniti e inizia a lavorare all'Università di St. Louis. Proprio lì,
+            <span class="time-token" data-id="te7" data-cat="periodo">dal 1950 al 1951</span>,
+            realizza gli esperimenti decisivi sugli embrioni di pollo e
+            <span class="time-token" data-id="te8" data-cat="dopo">dopo tre anni</span>,
+            <span class="time-token" data-id="te9" data-cat="data">nel 1954</span>,
+            riesce a isolare la proteina NGF insieme a Stanley Cohen.
+          </p>
+          <p>
+            <span class="time-token" data-id="te10" data-cat="data">Nel 1986</span>,
+            <span class="time-token" data-id="te11" data-cat="eta">a 77 anni</span>,
+            vince finalmente il Premio Nobel per la Medicina.
+            <span class="time-token" data-id="te12" data-cat="vita">Da anziana</span>,
+            anche con problemi alla vista, fonda un importante istituto di ricerca sul cervello a Roma e diventa senatrice della Repubblica. Muore
+            <span class="time-token" data-id="te13" data-cat="data">nel 2012</span>,
+            <span class="time-token" data-id="te14" data-cat="eta">a 103 anni</span>,
+            lasciando un segno indimenticabile nella storia della scienza.
+          </p>
+        </div>
+
+        <div id="bio-complete-banner" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-semibold">
+          🎉 Bravissimo! Hai trovato tutte le 14 espressioni di tempo. Ora osserva i colori e completa la regola qui sotto!
+        </div>
+      </div>
+
+      <!-- Attività 5a -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold mb-2">Attività 5a • Grammatica induttiva</span>
+            <h2 class="text-xl font-extrabold text-[#1e3a5f]">Completa la regola</h2>
+          </div>
+          <button onclick="verify5a()" class="px-4 py-2 rounded-xl bg-[#0d9488] hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow-sm transition no-print">Verifica 5a</button>
+        </div>
+
+        <div class="space-y-3 text-sm sm:text-base text-slate-800">
+          <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
+            <strong>1. Data esatta:</strong>
+            <select id="s5a-1" onchange="saveGramInputs()" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold"><option value="">---</option><option value="nel">nel</option><option value="a">a</option><option value="da">da</option><option value="dal">dal</option><option value="al">al</option><option value="dopo">dopo</option></select>
+            1909 / 1938 / 1947 / 1954 / 1986 / 2012
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
+            <strong>2. Età esatta:</strong>
+            <select id="s5a-2" onchange="saveGramInputs()" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold"><option value="">---</option><option value="nel">nel</option><option value="a">a</option><option value="da">da</option><option value="dal">dal</option><option value="al">al</option><option value="dopo">dopo</option></select>
+            27 anni / 77 anni / 103 anni
+          </div>
+          <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-100">
+            <strong>3. Periodo della vita:</strong>
+            <select id="s5a-3" onchange="saveGramInputs()" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold"><option value="">---</option><option value="nel">nel</option><option value="a">a</option><option value="da">da</option><option value="dal">dal</option><option value="al">al</option><option value="dopo">dopo</option></select>
+            giovane / anziana
+          </div>
+          <div class="p-3 rounded-xl bg-orange-50/70 border border-orange-100">
+            <strong>4. Periodo di tempo:</strong>
+            <select id="s5a-4a" onchange="saveGramInputs()" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold"><option value="">---</option><option value="nel">nel</option><option value="a">a</option><option value="da">da</option><option value="dal">dal</option><option value="al">al</option><option value="dopo">dopo</option></select>
+            1950
+            <select id="s5a-4b" onchange="saveGramInputs()" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold"><option value="">---</option><option value="nel">nel</option><option value="a">a</option><option value="da">da</option><option value="dal">dal</option><option value="al">al</option><option value="dopo">dopo</option></select>
+            1951
+          </div>
+          <div class="p-3 rounded-xl bg-red-50/70 border border-red-100">
+            <strong>5. Momento successivo, seguente:</strong>
+            <select id="s5a-5" onchange="saveGramInputs()" class="mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-semibold"><option value="">---</option><option value="nel">nel</option><option value="a">a</option><option value="da">da</option><option value="dal">dal</option><option value="al">al</option><option value="dopo">dopo</option></select>
+            due anni / tre anni
+          </div>
+        </div>
+        <div id="gram-5a-feedback" class="hidden p-4 rounded-2xl text-sm font-medium"></div>
+      </div>
+
+      <!-- Attività 5b -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-2">Attività 5b • Pratica</span>
+            <h2 class="text-xl font-extrabold text-[#1e3a5f]">Metti alla prova la regola: Renato Dulbecco</h2>
+          </div>
+          <button onclick="verify5b()" class="px-4 py-2 rounded-xl bg-[#0d9488] hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow-sm transition no-print">Verifica 5b</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+          <!-- Sentences (2 cols) -->
+          <div class="lg:col-span-2 space-y-4 text-sm sm:text-base text-slate-800">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              1. Renato Dulbecco nasce in Calabria
+              <select id="s5b-1" onchange="saveGramInputs()" class="mx-1 px-2 py-1 rounded-lg border border-slate-300 bg-white font-semibold"><option value="">---</option><option value="nel">nel</option><option value="a">a</option><option value="da">da</option><option value="dal">dal</option><option value="al">al</option><option value="dopo">dopo</option></select>
+              1914.
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              2.
+              <select id="s5b-2" onchange="saveGramInputs()" class="mx-1 px-2 py-1 rounded-lg border border-slate-300 bg-white font-semibold"><option value="">---</option><option value="nel">Nel</option><option value="a">A</option><option value="da">Da</option><option value="dal">Dal</option><option value="al">Al</option><option value="dopo">Dopo</option></select>
+              ragazzo ama la fisica, ma poi decide di studiare Medicina all'Università di Torino insieme a Rita.
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              3.
+              <select id="s5b-3a" onchange="saveGramInputs()" class="mx-1 px-2 py-1 rounded-lg border border-slate-300 bg-white font-semibold"><option value="">---</option><option value="nel">Nel</option><option value="a">A</option><option value="da">Da</option><option value="dal">Dal</option><option value="al">Al</option><option value="dopo">Dopo</option></select>
+              1936 si laurea in medicina e,
+              <select id="s5b-3b" onchange="saveGramInputs()" class="mx-1 px-2 py-1 rounded-lg border border-slate-300 bg-white font-semibold"><option value="">---</option><option value="nel">nel</option><option value="a">a</option><option value="da">da</option><option value="dal">dal</option><option value="al">al</option><option value="dopo">dopo</option></select>
+              la Seconda Guerra Mondiale, parte per gli Stati Uniti.
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              4. Lavora all'Università di Bloomington
+              <select id="s5b-4a" onchange="saveGramInputs()" class="mx-1 px-2 py-1 rounded-lg border border-slate-300 bg-white font-semibold"><option value="">---</option><option value="nel">nel</option><option value="a">a</option><option value="da">da</option><option value="dal">dal</option><option value="al">al</option><option value="dopo">dopo</option></select>
+              1947
+              <select id="s5b-4b" onchange="saveGramInputs()" class="mx-1 px-2 py-1 rounded-lg border border-slate-300 bg-white font-semibold"><option value="">---</option><option value="nel">nel</option><option value="a">a</option><option value="da">da</option><option value="dal">dal</option><option value="al">al</option><option value="dopo">dopo</option></select>
+              1949.
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              5. Vince il Premio Nobel per la Medicina
+              <select id="s5b-5a" onchange="saveGramInputs()" class="mx-1 px-2 py-1 rounded-lg border border-slate-300 bg-white font-semibold"><option value="">---</option><option value="nel">nel</option><option value="a">a</option><option value="da">da</option><option value="dal">dal</option><option value="al">al</option><option value="dopo">dopo</option></select>
+              1975,
+              <select id="s5b-5b" onchange="saveGramInputs()" class="mx-1 px-2 py-1 rounded-lg border border-slate-300 bg-white font-semibold"><option value="">---</option><option value="nel">nel</option><option value="a">a</option><option value="da">da</option><option value="dal">dal</option><option value="al">al</option><option value="dopo">dopo</option></select>
+              61 anni.
+            </div>
+          </div>
+
+          <!-- Scheda Rapida Card -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 overflow-hidden shadow-sm">
+            <img
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Renato_Dulbecco_crop.jpg/960px-Renato_Dulbecco_crop.jpg?utm_source=it.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+              onerror="this.src='https://placehold.co/400x400/1e3a5f/ffffff?text=Renato+Dulbecco'"
+              alt="Renato Dulbecco"
+              class="w-full h-52 object-cover object-top"
+            />
+            <div class="p-4 space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#0d9488]">Scheda rapida</div>
+              <div class="font-extrabold text-[#1e3a5f] text-base">Renato Dulbecco</div>
+              <ul class="text-xs text-slate-600 space-y-1 pt-1">
+                <li><strong>Nato:</strong> 1914 in Calabria</li>
+                <li><strong>Laurea:</strong> 1936, Università di Torino</li>
+                <li><strong>Premio Nobel:</strong> 1975 (Medicina)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div id="gram-5b-feedback" class="hidden p-4 rounded-2xl text-sm font-medium"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGINA 5: PRODUZIONE FINALE (Attività 6)                  -->
+    <!-- ========================================================= -->
+    <section id="page-5" class="page-section">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold mb-2">Attività 6 • Produzione scritta</span>
+          <h2 class="text-2xl font-extrabold text-[#1e3a5f]">Racconta una vita!</h2>
+        </div>
+
+        <!-- Presente storico reminder card -->
+        <div class="p-5 rounded-2xl bg-gradient-to-r from-blue-50 to-teal-50 border border-teal-200">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#0d9488] mb-1">💡 Ricorda il presente storico</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Tutti i verbi nella biografia di Rita (<em>nasce, decide, si laurea, sale, scopre, vince, muore</em>) sono al <strong>presente indicativo</strong>, anche se parlano del passato. In italiano usiamo spesso il <strong>presente storico</strong> nelle biografie per rendere il racconto più vivo e vicino a chi ascolta.
+          </p>
+        </div>
+
+        <!-- Prompt & Optional Guide -->
+        <div class="space-y-3">
+          <p class="text-sm sm:text-base font-medium text-slate-800">
+            Scegli un personaggio che ammiri (italiano, del tuo Paese o internazionale) e scrivi una breve biografia di <strong>almeno 150 parole</strong> usando il <strong>presente storico</strong> e le <strong>espressioni di tempo</strong> studiate.
+          </p>
+
+          <details class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm">
+            <summary class="font-bold text-[#1e3a5f] cursor-pointer">📋 Mostra traccia e verbi utili al presente</summary>
+            <div class="mt-3 space-y-2 text-slate-700">
+              <ul class="list-disc list-inside space-y-1">
+                <li><strong>Origini:</strong> dove e quando nasce?</li>
+                <li><strong>Gioventù / Studi:</strong> che cosa fa da giovane o a che età inizia la sua carriera?</li>
+                <li><strong>Svolta / Successo:</strong> qual è il momento più importante o un periodo chiave (<em>dal ... al ...</em>)?</li>
+                <li><strong>Oggi / Eredità:</strong> che cosa fa dopo il successo o da anziano/a? (Oppure: quando e a che età muore?)</li>
+              </ul>
+              <p class="pt-1 text-xs text-slate-600">
+                <strong>Verbi utili al presente:</strong> nasce, cresce, studia, incontra, decide, scopre, crea, pubblica, vince, diventa, rimane, muore.
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Title Input -->
+        <div>
+          <label for="bio-title-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Titolo della biografia / Nome del personaggio</label>
+          <input type="text" id="bio-title-input" oninput="saveFinalBio()" placeholder="Es. Margherita Hack: una vita tra le stelle" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0d9488] focus:ring-2 focus:ring-teal-200 outline-none text-sm font-semibold" />
+        </div>
+
+        <!-- Real-time Expression Detector Chips -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1e3a5f]">Rilevatore automatico di espressioni di tempo:</span>
+            <span class="text-xs font-semibold text-slate-500" id="detector-count">0 / 5 usate</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span id="chip-nel" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600 transition">nel (+ anno)</span>
+            <span id="chip-a" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600 transition">a (+ età)</span>
+            <span id="chip-da" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600 transition">da (+ periodo vita)</span>
+            <span id="chip-dalal" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600 transition">dal ... al</span>
+            <span id="chip-dopo" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600 transition">dopo</span>
+          </div>
+        </div>
+
+        <!-- Word Counter Progress -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-sm">
+            <span class="font-bold text-[#1e3a5f]" id="word-count-label">Parole: 0 / 150 — Mancano ancora 150 parole</span>
+            <span class="text-xs font-bold text-slate-500" id="word-count-pct">0%</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+            <div id="word-count-bar" class="h-full bg-[#f59e0b] rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Final Textarea -->
+        <textarea id="final-bio-textarea" rows="10" oninput="saveFinalBio()" placeholder="Inizia a scrivere qui la tua biografia al presente storico..." class="w-full p-4 rounded-2xl border border-slate-300 focus:border-[#0d9488] focus:ring-2 focus:ring-teal-200 outline-none text-sm sm:text-base leading-relaxed resize-y"></textarea>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 no-print">
+          <button onclick="copyFinalBio()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold transition flex items-center gap-2">
+            📋 Copia testo
+          </button>
+
+          <button id="download-bio-pdf-btn" onclick="downloadCurrentPagePDF()" disabled class="px-6 py-3 rounded-xl bg-slate-300 text-slate-500 text-sm font-bold cursor-not-allowed transition flex items-center gap-2">
+            🔒 Scarica il PDF della biografia (min. 150 parole)
+          </button>
+        </div>
+        <div id="copy-toast" class="hidden text-xs font-bold text-emerald-700">✓ Testo copiato negli appunti!</div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation Arrows -->
+    <div class="flex items-center justify-between mt-8 pt-6 border-t border-slate-200 no-print">
+      <button id="btn-prev" onclick="prevPage()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-[#1e3a5f] font-bold text-sm shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+        ← Indietro
+      </button>
+      <span class="text-xs font-bold text-slate-500" id="footer-page-indicator">Pagina 0 di 5</span>
+      <button id="btn-next" onclick="nextPage()" class="px-5 py-2.5 rounded-xl bg-[#1e3a5f] hover:bg-[#2c4f7c] text-white font-bold text-sm shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+        Avanti →
+      </button>
+    </div>
+  </main>
+
+  <!-- LIGHTBOX MODAL (Page 1) -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 no-print" onclick="closeLightbox()">
+    <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white hover:text-teal-300 font-bold text-sm px-3 py-1">Chiudi ✕</button>
+      <img id="lightbox-img" src="" alt="Immagine ingrandita" class="max-h-[80vh] w-auto rounded-2xl shadow-2xl object-contain bg-white" />
+      <p id="lightbox-caption" class="mt-3 text-white text-sm text-center font-medium"></p>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-xl">⚠️</div>
+        <h3 class="text-lg font-extrabold text-[#1e3a5f]">Conferma cancellazione</h3>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Sei sicuro di voler cancellare le risposte di <strong id="reset-student-label" class="text-[#1e3a5f]">Studente 1</strong>? Puoi scegliere se pulire solo la pagina corrente o tutta l'unità.
+      </p>
+      <div class="flex flex-col gap-2 pt-2">
+        <button onclick="confirmReset('page')" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition">
+          Cancella solo questa pagina
+        </button>
+        <button onclick="confirmReset('all')" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition">
+          Cancella tutta l'unità (questo studente)
+        </button>
+        <button onclick="closeResetModal()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+          Annulla
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RENAME STUDENT MODAL -->
+  <div id="rename-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 class="text-lg font-extrabold text-[#1e3a5f]">Rinomina studente</h3>
+      <input type="text" id="rename-input" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0d9488] outline-none text-sm font-semibold" />
+      <div class="flex gap-2 justify-end">
+        <button onclick="closeRenameModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">Annulla</button>
+        <button onclick="saveRenameStudent()" class="px-4 py-2 rounded-xl bg-[#0d9488] text-white text-sm font-bold">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- YOUTUBE IFRAME API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+    /*************************************************************************
+     * 1. SOUND EFFECTS (Web Audio API - subtle academic tones)
+     *************************************************************************/
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      return audioCtx;
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.12); // E5
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'error') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(175, now + 0.15);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          gain.gain.setValueAtTime(0.03, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Audio ON' : 'Audio OFF';
+      if (soundEnabled) playTone('click');
+    }
+
+    /*************************************************************************
+     * 2. STATE & MULTI-STUDENT LOCALSTORAGE
+     *************************************************************************/
+    const STORAGE_KEY = 'rita_montalcini_a2_v1';
+    const PAGE_TITLES = [
+      '0. Portada',
+      '1. Calentamiento',
+      '2. Lessico',
+      '3. Video & Linea',
+      '4. Biografia & Grammatica',
+      '5. Produzione finale'
+    ];
+
+    let currentPage = 0;
+    let renameTargetId = null;
+
+    function createEmptyStudentData() {
+      return {
+        visitedPages: [0],
+        warmupNotes: '',
+        favHypotheses: [
+          { text: '', checked: false },
+          { text: '', checked: false },
+          { text: '', checked: false }
+        ],
+        lex2aSD: {},       // { id: 'S' | 'D' }
+        lex2aMatches: {},  // { exprId: defKey }
+        lex2aVerified: false,
+        lex2bChoices: {},  // { idx: 'choice' }
+        lex2cInputs: {},   // { idx: 'value' }
+        video: {
+          t3a_medicina: '', t3a_belgio: '',
+          q3b_1: '', q3b_2: '',
+          t3c_ny: '', t3c_1954: '', t3c_nobel: '', t3c_2012: '',
+          q3d_1: '', q3d_2: ''
+        },
+        bioFound: [],      // ['te1', 'te2', ...]
+        gram5a: {},        // { id: val }
+        gram5b: {},        // { id: val }
+        finalBioTitle: '',
+        finalBioText: ''
+      };
+    }
+
+    let appState = {
+      activeStudentId: 's1',
+      students: [
+        { id: 's1', name: 'Studente 1', data: createEmptyStudentData() },
+        { id: 's2', name: 'Studente 2', data: createEmptyStudentData() },
+        { id: 's3', name: 'Studente 3', data: createEmptyStudentData() }
+      ]
+    };
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.students) && parsed.students.length > 0) {
+            appState = parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage load error', e);
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const statusEl = document.getElementById('save-status');
+        if (statusEl) {
+          statusEl.textContent = 'Salvato ✓';
+          clearTimeout(window._saveTimer);
+          window._saveTimer = setTimeout(() => {
+            statusEl.textContent = 'Salvataggio automatico attivo';
+          }, 1500);
+        }
+      } catch (e) {
+        console.warn('localStorage save error', e);
+      }
+    }
+
+    function getActiveStudent() {
+      return appState.students.find(s => s.id === appState.activeStudentId) || appState.students[0];
+    }
+
+    function renderStudentTabs() {
+      const container = document.getElementById('student-tabs-container');
+      container.innerHTML = '';
+
+      appState.students.forEach(s => {
+        const isActive = s.id === appState.activeStudentId;
+        const tab = document.createElement('div');
+        tab.className = `flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer shrink-0 transition ${
+          isActive ? 'bg-white text-[#1e3a5f] shadow-sm' : 'bg-white/10 text-white hover:bg-white/20'
+        }`;
+        tab.innerHTML = `
+          <span onclick="switchStudent('${s.id}')">👤 ${s.name}</span>
+          <button onclick="openRenameModal('${s.id}')" title="Rinomina" class="opacity-60 hover:opacity-100 ml-1 text-[10px]">✎</button>
+        `;
+        container.appendChild(tab);
+      });
+
+      const addBtn = document.createElement('button');
+      addBtn.className = 'px-3 py-1.5 rounded-xl bg-[#0d9488] hover:bg-teal-600 text-white text-xs font-bold shrink-0 transition';
+      addBtn.textContent = '+ Nuovo studente';
+      addBtn.onclick = addNewStudent;
+      container.appendChild(addBtn);
+
+      document.getElementById('active-student-badge').textContent = '👤 ' + getActiveStudent().name;
+    }
+
+    function switchStudent(id) {
+      playTone('click');
+      appState.activeStudentId = id;
+      saveAppState();
+      renderStudentTabs();
+      loadStudentIntoUI();
+      updateGlobalProgress();
+    }
+
+    function addNewStudent() {
+      playTone('click');
+      const num = appState.students.length + 1;
+      const newId = 's_' + Date.now();
+      appState.students.push({
+        id: newId,
+        name: `Studente ${num}`,
+        data: createEmptyStudentData()
+      });
+      appState.activeStudentId = newId;
+      saveAppState();
+      renderStudentTabs();
+      loadStudentIntoUI();
+      updateGlobalProgress();
+    }
+
+    function openRenameModal(id) {
+      renameTargetId = id;
+      const student = appState.students.find(s => s.id === id);
+      if (!student) return;
+      document.getElementById('rename-input').value = student.name;
+      document.getElementById('rename-modal').classList.remove('hidden');
+    }
+    function closeRenameModal() {
+      document.getElementById('rename-modal').classList.add('hidden');
+      renameTargetId = null;
+    }
+    function saveRenameStudent() {
+      const val = document.getElementById('rename-input').value.trim();
+      if (val && renameTargetId) {
+        const student = appState.students.find(s => s.id === renameTargetId);
+        if (student) student.name = val;
+        saveAppState();
+        renderStudentTabs();
+      }
+      closeRenameModal();
+    }
+
+    /*************************************************************************
+     * 3. NAVIGATION & PROGRESS
+     *************************************************************************/
+    function renderPageNav() {
+      const container = document.getElementById('page-nav-container');
+      container.innerHTML = '';
+      const visited = getActiveStudent().data.visitedPages || [];
+
+      PAGE_TITLES.forEach((title, idx) => {
+        const isActive = idx === currentPage;
+        const isVisited = visited.includes(idx);
+        const btn = document.createElement('button');
+        btn.onclick = () => goToPage(idx);
+        btn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0 transition flex items-center gap-1.5 ${
+          isActive
+            ? 'bg-[#0d9488] text-white shadow-sm'
+            : isVisited
+              ? 'bg-white/10 text-teal-100 hover:bg-white/20'
+              : 'text-slate-300 hover:bg-white/10'
+        }`;
+        btn.innerHTML = `<span>${title}</span>${isVisited && !isActive ? '<span class="text-teal-300 text-[10px]">✓</span>' : ''}`;
+        container.appendChild(btn);
+      });
+    }
+
+    function goToPage(idx) {
+      if (idx < 0 || idx >= PAGE_TITLES.length) return;
+      currentPage = idx;
+      playTone('click');
+
+      document.querySelectorAll('.page-section').forEach((sec, i) => {
+        sec.classList.toggle('active', i === idx);
+      });
+
+      const s = getActiveStudent();
+      if (!s.data.visitedPages.includes(idx)) {
+        s.data.visitedPages.push(idx);
+        saveAppState();
+      }
+
+      document.getElementById('btn-prev').disabled = idx === 0;
+      document.getElementById('btn-next').disabled = idx === PAGE_TITLES.length - 1;
+      document.getElementById('footer-page-indicator').textContent = `Pagina ${idx} di 5`;
+
+      if (idx === 3) renderPage3HypothesesReminder();
+
+      renderPageNav();
+      updateGlobalProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevPage() { goToPage(currentPage - 1); }
+    function nextPage() { goToPage(currentPage + 1); }
+
+    function updateGlobalProgress() {
+      const visitedCount = getActiveStudent().data.visitedPages.length;
+      const pct = Math.round((visitedCount / 6) * 100);
+      document.getElementById('global-progress-text').textContent = `Progresso unità: ${visitedCount} / 6 pagine visitate`;
+      document.getElementById('global-progress-pct').textContent = `${pct}%`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+    }
+
+    /*************************************************************************
+     * 4. PRINT TO PDF & RESET MODAL
+     *************************************************************************/
+    function downloadCurrentPagePDF() {
+      const s = getActiveStudent();
+      document.getElementById('print-student-name').textContent = s.name;
+      document.getElementById('print-page-title').textContent = PAGE_TITLES[currentPage];
+      document.getElementById('print-date').textContent = new Date().toLocaleDateString('it-IT');
+      window.print();
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-student-label').textContent = getActiveStudent().name;
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+    function confirmReset(scope) {
+      const s = getActiveStudent();
+      if (scope === 'all') {
+        s.data = createEmptyStudentData();
+      } else {
+        // Only current page
+        if (currentPage === 1) {
+          s.data.warmupNotes = '';
+          s.data.favHypotheses = [{ text: '', checked: false }, { text: '', checked: false }, { text: '', checked: false }];
+        } else if (currentPage === 2) {
+          s.data.lex2aSD = {};
+          s.data.lex2aMatches = {};
+          s.data.lex2aVerified = false;
+          s.data.lex2bChoices = {};
+          s.data.lex2cInputs = {};
+        } else if (currentPage === 3) {
+          s.data.video = { t3a_medicina: '', t3a_belgio: '', q3b_1: '', q3b_2: '', t3c_ny: '', t3c_1954: '', t3c_nobel: '', t3c_2012: '', q3d_1: '', q3d_2: '' };
+        } else if (currentPage === 4) {
+          s.data.bioFound = [];
+          s.data.gram5a = {};
+          s.data.gram5b = {};
+        } else if (currentPage === 5) {
+          s.data.finalBioTitle = '';
+          s.data.finalBioText = '';
+        }
+      }
+      saveAppState();
+      loadStudentIntoUI();
+      updateGlobalProgress();
+      closeResetModal();
+      playTone('click');
+    }
+
+    /*************************************************************************
+     * 5. PAGINA 1: WARMUP IMAGES & LIGHTBOX
+     *************************************************************************/
+    const WARMUP_IMAGES = [
+      {
+        url: 'https://www.unifg.it/sites/default/files/styles/max_1300x1300/public/2023-02/Montalcini.png?itok=yCggPJSu',
+        hint: 'Chi è questa donna? Che impressione ti dà?',
+        alt: 'Ritratto di Rita Levi-Montalcini'
+      },
+      {
+        url: 'https://allegati.aism.it/manager/UploadImg/2/SS1/20130227_921.jpg',
+        hint: 'In che epoca pensi che sia vissuta? Cosa sta facendo?',
+        alt: 'Rita Levi-Montalcini in laboratorio'
+      },
+      {
+        url: 'https://pavlov.psyciencia.com/2021/08/neurona-que-es-y-partes.jpg',
+        hint: 'Che cos\'è questo? Che legame c\'è con la scienza e la medicina?',
+        alt: 'Schema di un neurone'
+      },
+      {
+        url: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/4e/94/6e/caption.jpg?w=500&h=400&s=1',
+        hint: 'Dove si trova questo luogo o cosa rappresenta?',
+        alt: 'Luogo legato alla storia'
+      },
+      {
+        url: 'https://staticfanpage.akamaized.net/socialmediafanpage/wp-content/uploads/gallery/addio-a-rita-levi-montalcini/i-100-anni-di-rita-800x540.jpg',
+        hint: 'Quanti anni pensi che abbia in questa foto?',
+        alt: 'Rita Levi-Montalcini a 100 anni'
+      }
+    ];
+
+    function renderWarmupImages() {
+      const grid = document.getElementById('warmup-images-grid');
+      grid.innerHTML = '';
+      WARMUP_IMAGES.forEach((img, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden flex flex-col';
+        card.innerHTML = `
+          <div class="relative h-44 bg-slate-200 overflow-hidden cursor-zoom-in group" onclick="openLightbox('${img.url}', '${img.alt}')">
+            <img src="${img.url}" onerror="this.src='https://placehold.co/500x350/1e3a5f/ffffff?text=Immagine+${idx + 1}'" alt="${img.alt}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] font-semibold no-print">🔍 Ingrandisci</span>
+          </div>
+          <div class="p-3 space-y-2 flex-1 flex flex-col justify-between">
+            <button onclick="toggleHint(${idx})" class="self-start px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition no-print">
+              💡 Pista
+            </button>
+            <p id="warmup-hint-${idx}" class="hidden text-xs text-slate-700 font-medium bg-white p-2.5 rounded-xl border border-amber-200">${img.hint}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleHint(idx) {
+      const el = document.getElementById(`warmup-hint-${idx}`);
+      el.classList.toggle('hidden');
+      playTone('click');
+    }
+
+    function openLightbox(url, caption) {
+      document.getElementById('lightbox-img').src = url;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    function renderFavoriteHypotheses() {
+      const container = document.getElementById('favorite-hypotheses-container');
+      const favs = getActiveStudent().data.favHypotheses;
+      container.innerHTML = '';
+      favs.forEach((fav, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2.5';
+        row.innerHTML = `
+          <input type="checkbox" ${fav.checked ? 'checked' : ''} onchange="updateFavHypothesis(${idx}, 'checked', this.checked)" class="w-4 h-4 accent-[#0d9488] rounded cursor-pointer" />
+          <input type="text" value="${(fav.text || '').replace(/"/g, '&quot;')}" oninput="updateFavHypothesis(${idx}, 'text', this.value)" placeholder="Ipotesi preferita ${idx + 1}..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:border-[#0d9488] outline-none" />
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function updateFavHypothesis(idx, field, val) {
+      getActiveStudent().data.favHypotheses[idx][field] = val;
+      saveAppState();
+    }
+
+    function saveWarmupData() {
+      getActiveStudent().data.warmupNotes = document.getElementById('warmup-notes').value;
+      saveAppState();
+    }
+
+    function renderPage3HypothesesReminder() {
+      const favs = getActiveStudent().data.favHypotheses.filter(f => f.checked && f.text.trim() !== '');
+      const box = document.getElementById('page3-hypotheses-reminder');
+      const list = document.getElementById('page3-hypotheses-list');
+      if (favs.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      list.innerHTML = favs.map(f => `<li>${f.text}</li>`).join('');
+    }
+
+    /*************************************************************************
+     * 6. PAGINA 2: LESSICO (2a, 2b, 2c)
+     *************************************************************************/
+    const PAIR_COLORS = [
+      { bg: '#dbeafe', border: '#3b82f6', text: '#1e3a8a' }, // blue
+      { bg: '#d1fae5', border: '#10b981', text: '#065f46' }, // emerald
+      { bg: '#fef3c7', border: '#f59e0b', text: '#92400e' }, // amber
+      { bg: '#ede9fe', border: '#8b5cf6', text: '#5b21b6' }, // violet
+      { bg: '#fce7f3', border: '#ec4899', text: '#9d174d' }, // pink
+      { bg: '#cffafe', border: '#06b6d4', text: '#155e75' }, // cyan
+      { bg: '#ffedd5', border: '#f97316', text: '#9a3412' }, // orange
+      { bg: '#e0e7ff', border: '#6366f1', text: '#3730a3' }  // indigo
+    ];
+
+    const LEX_2A_EXPRS = [
+      { id: 1, text: 'sorella gemella', sd: 'S', defKey: 'd', note: 'Molto simile allo spagnolo "gemela".' },
+      { id: 2, text: 'scontrarsi (con qualcuno)', sd: 'D', defKey: 'e', note: 'Non significa "encontrarse", ma "chocar / enfrentarse" (in senso figurato o fisico).' },
+      { id: 3, text: 'emigrare', sd: 'S', defKey: 'a', note: 'Trasparente rispetto allo spagnolo "emigrar".' },
+      { id: 4, text: 'allestire (un laboratorio)', sd: 'D', defKey: 'f', note: 'In spagnolo "montar / acondicionar / preparar".' },
+      { id: 5, text: 'una svolta', sd: 'D', defKey: 'c', note: 'In spagnolo "un punto de inflexión / un giro decisivo".' },
+      { id: 6, text: 'riuscire a (+ infinito)', sd: 'D', defKey: 'g', note: 'Attenzione: in italiano si usa "riuscire a", non "lograre"!' },
+      { id: 7, text: 'tenacia', sd: 'S', defKey: 'h', note: 'Simile allo spagnolo "tenacidad".' },
+      { id: 8, text: 'essere costretto a', sd: 'D', defKey: 'b', note: 'In spagnolo "verse obligado / forzado a".' }
+    ];
+
+    const LEX_2A_DEFS = [
+      { key: 'a', text: 'Lasciare il proprio Paese per andare a vivere in un altro.' },
+      { key: 'b', text: 'Essere obbligato a lasciare o fare qualcosa per motivi gravi.' },
+      { key: 'c', text: 'Un cambiamento improvviso e fondamentale nella storia o nella scienza.' },
+      { key: 'd', text: 'Due sorelle nate lo stesso giorno (sp. gemela).' },
+      { key: 'e', text: 'Avere una discussione forte o un conflitto (es. con il padre).' },
+      { key: 'f', text: 'Preparare e organizzare uno spazio con gli strumenti necessari.' },
+      { key: 'g', text: 'Avere successo nel fare qualcosa, farcela (sp. lograr / conseguir).' },
+      { key: 'h', text: 'La forza di non arrendersi mai davanti alle difficoltà.' }
+    ];
+
+    let selectedExprId = null;
+
+    function getMatchColor(exprId) {
+      return PAIR_COLORS[(exprId - 1) % PAIR_COLORS.length];
+    }
+
+    function renderLex2a() {
+      const s = getActiveStudent().data;
+      const leftEl = document.getElementById('lex-2a-left');
+      const rightEl = document.getElementById('lex-2a-right');
+      leftEl.innerHTML = '';
+      rightEl.innerHTML = '';
+
+      LEX_2A_EXPRS.forEach(item => {
+        const sdVal = s.lex2aSD[item.id] || null;
+        const matchedDef = s.lex2aMatches[item.id] || null;
+        const isSelected = selectedExprId === item.id;
+        const col = matchedDef ? getMatchColor(item.id) : null;
+
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-2 p-3 rounded-xl border-2 cursor-pointer transition ${
+          isSelected ? 'border-[#0d9488] bg-teal-50' : 'border-slate-200 bg-white hover:border-slate-300'
+        }`;
+        if (col && !isSelected) {
+          row.style.backgroundColor = col.bg;
+          row.style.borderColor = col.border;
+          row.style.color = col.text;
+        }
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2 flex-1" onclick="clickLexExpr(${item.id})">
+            <span class="font-bold text-xs px-2 py-0.5 rounded bg-black/10">${item.id}</span>
+            <span class="font-semibold text-sm">${item.text}</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0 no-print">
+            <button onclick="event.stopPropagation(); toggleSD(${item.id}, 'S')" class="w-7 h-7 rounded-lg text-xs font-bold border transition ${sdVal === 'S' ? 'bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">S</button>
+            <button onclick="event.stopPropagation(); toggleSD(${item.id}, 'D')" class="w-7 h-7 rounded-lg text-xs font-bold border transition ${sdVal === 'D' ? 'bg-[#0d9488] text-white border-[#0d9488]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">D</button>
+          </div>
+        `;
+        leftEl.appendChild(row);
+      });
+
+      LEX_2A_DEFS.forEach(def => {
+        const matchedExprId = Object.keys(s.lex2aMatches).find(k => s.lex2aMatches[k] === def.key);
+        const col = matchedExprId ? getMatchColor(Number(matchedExprId)) : null;
+
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 cursor-pointer transition text-sm';
+        if (col) {
+          row.style.backgroundColor = col.bg;
+          row.style.borderColor = col.border;
+          row.style.color = col.text;
+        }
+        row.onclick = () => clickLexDef(def.key);
+        row.innerHTML = `<span class="font-bold uppercase mr-1.5">${def.key}.</span>${def.text}`;
+        rightEl.appendChild(row);
+      });
+
+      if (s.lex2aVerified) show2aNotes();
+    }
+
+    function toggleSD(id, val) {
+      getActiveStudent().data.lex2aSD[id] = val;
+      saveAppState();
+      playTone('click');
+      renderLex2a();
+    }
+
+    function clickLexExpr(id) {
+      const matches = getActiveStudent().data.lex2aMatches;
+      if (selectedExprId === id) {
+        selectedExprId = null;
+      } else if (matches[id]) {
+        delete matches[id];
+        selectedExprId = null;
+        saveAppState();
+      } else {
+        selectedExprId = id;
+      }
+      playTone('click');
+      renderLex2a();
+    }
+
+    function clickLexDef(defKey) {
+      const matches = getActiveStudent().data.lex2aMatches;
+      const existingExpr = Object.keys(matches).find(k => matches[k] === defKey);
+      if (existingExpr && !selectedExprId) {
+        delete matches[existingExpr];
+        saveAppState();
+        playTone('click');
+        renderLex2a();
+        return;
+      }
+      if (!selectedExprId) return;
+
+      if (existingExpr) delete matches[existingExpr];
+      matches[selectedExprId] = defKey;
+      selectedExprId = null;
+      saveAppState();
+      playTone('success');
+      renderLex2a();
+    }
+
+    function reset2aMatches() {
+      getActiveStudent().data.lex2aMatches = {};
+      getActiveStudent().data.lex2aVerified = false;
+      selectedExprId = null;
+      document.getElementById('lex-2a-feedback').classList.add('hidden');
+      document.getElementById('lex-2a-notes').classList.add('hidden');
+      saveAppState();
+      renderLex2a();
+    }
+
+    function verify2a() {
+      const s = getActiveStudent().data;
+      let matchCorrect = 0;
+      let sdCorrect = 0;
+      LEX_2A_EXPRS.forEach(item => {
+        if (s.lex2aMatches[item.id] === item.defKey) matchCorrect++;
+        if (s.lex2aSD[item.id] === item.sd) sdCorrect++;
+      });
+
+      s.lex2aVerified = true;
+      saveAppState();
+
+      const fb = document.getElementById('lex-2a-feedback');
+      fb.classList.remove('hidden');
+      if (matchCorrect === 8 && sdCorrect === 8) {
+        fb.className = 'p-4 rounded-2xl text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.textContent = `🎉 Perfetto! Abbinamenti corretti: 8/8 • Simile/Diverso: 8/8.`;
+        playTone('success');
+      } else {
+        fb.className = 'p-4 rounded-2xl text-sm font-semibold bg-amber-50 border border-amber-200 text-amber-900';
+        fb.textContent = `Risultato: Abbinamenti corretti ${matchCorrect}/8 • Simile/Diverso ${sdCorrect}/8. Controlla le note contrastive qui sotto!`;
+        playTone('error');
+      }
+      show2aNotes();
+    }
+
+    function show2aNotes() {
+      const wrap = document.getElementById('lex-2a-notes');
+      const list = document.getElementById('lex-2a-notes-list');
+      wrap.classList.remove('hidden');
+      list.innerHTML = LEX_2A_EXPRS.map(i => `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <strong class="text-[#1e3a5f]">${i.text} [${i.sd} → ${i.defKey.toUpperCase()}]:</strong> ${i.note}
+        </div>
+      `).join('');
+    }
+
+    // 2b
+    const LEX_2B_ITEMS = [
+      {
+        before: '1. Rita ',
+        opts: ['consegue', 'conseguisce'],
+        after: ' la laurea in medicina con 110 e lode.',
+        correct: 'consegue',
+        why: 'Il verbo "conseguire" è regolare (non in -isc-): io conseguo, tu consegui, lui/lei consegue.'
+      },
+      {
+        before: '2. Anche se la guerra è difficile, Rita ',
+        opts: ['riesce', 'logra'],
+        after: ' a continuare i suoi esperimenti.',
+        correct: 'riesce',
+        why: '"Lograr" in italiano non esiste: si usa sempre "riuscire a + infinito".'
+      },
+      {
+        before: '3. Dopo la morte della sua governante, decide di studiare il sistema nervoso: è una scelta che ',
+        opts: ['le cambia la vita', 'le cambia alla vita'],
+        after: '.',
+        correct: 'le cambia la vita',
+        why: 'Con "cambiare la vita a qualcuno", "la vita" è oggetto diretto (senza la preposizione "a").'
+      },
+      {
+        before: '4. Nel 1941 deve lasciare Torino ',
+        opts: ['a causa dei', 'per colpa dei'],
+        after: ' bombardamenti.',
+        correct: 'a causa dei',
+        why: 'Entrambe sono corrette, ma "a causa dei" è più neutro e adatto a una biografia; "per colpa dei" è più colloquiale.'
+      }
+    ];
+
+    function renderLex2b() {
+      const container = document.getElementById('lex-2b-container');
+      const choices = getActiveStudent().data.lex2bChoices;
+      container.innerHTML = '';
+
+      LEX_2B_ITEMS.forEach((item, idx) => {
+        const chosen = choices[idx];
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2';
+
+        const pills = item.opts.map(opt => {
+          let cls = 'bg-white border-slate-300 text-slate-800 hover:bg-slate-100';
+          if (chosen === opt) {
+            cls = (opt === item.correct)
+              ? 'bg-emerald-500 border-emerald-600 text-white'
+              : 'bg-red-500 border-red-600 text-white';
+          }
+          return `<button onclick="choose2b(${idx}, '${opt}')" class="mx-1 px-3 py-1 rounded-full border text-xs sm:text-sm font-bold transition ${cls}">${opt}</button>`;
+        }).join(' / ');
+
+        card.innerHTML = `
+          <div class="text-sm sm:text-base leading-relaxed text-slate-800">
+            ${item.before}<span class="inline-flex flex-wrap items-center gap-1">${pills}</span>${item.after}
+            <button onclick="toggle2bWhy(${idx})" class="ml-2 px-2.5 py-0.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition no-print">Perché?</button>
+          </div>
+          <div id="why-2b-${idx}" class="hidden p-2.5 rounded-xl bg-white border border-amber-200 text-xs text-slate-700">
+            <strong>💡 Spiegazione:</strong> ${item.why}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function choose2b(idx, opt) {
+      getActiveStudent().data.lex2bChoices[idx] = opt;
+      saveAppState();
+      playTone(opt === LEX_2B_ITEMS[idx].correct ? 'success' : 'error');
+      renderLex2b();
+    }
+
+    function toggle2bWhy(idx) {
+      document.getElementById(`why-2b-${idx}`).classList.toggle('hidden');
+      playTone('click');
+    }
+
+    // 2c
+    const LEX_2C_ITEMS = [
+      { before: '1. Rita nasce a Torino insieme alla sua sorella', after: ', Paola.', answer: 'gemella', hint: 'Inizia con "g" (aggettivo)' },
+      { before: '2. Da giovane', after: 'con il padre perché lui non vuole che studi Medicina.', answer: 'si scontra', hint: 'Inizia con "s" (verbo riflessivo al presente)' },
+      { before: '3. Durante la guerra, Rita', after: 'un piccolo laboratorio dentro casa sua.', answer: 'allestisce', hint: 'Inizia con "a" (verbo al presente)' },
+      { before: '4. La scoperta della proteina NGF rappresenta una vera', after: 'per la medicina moderna.', answer: 'svolta', hint: 'Inizia con "s" (sostantivo femminile)' },
+      { before: '5. Insieme al biochimico Stanley Cohen,', after: 'a isolare una proteina fondamentale per i neuroni.', answer: 'riesce', hint: 'Inizia con "r" (verbo al presente)' },
+      { before: '6. Anche a 90 anni lavora con grande', after: 'e inaugura un nuovo istituto di ricerca.', answer: 'tenacia', hint: 'Inizia con "t" (sostantivo femminile)' }
+    ];
+
+    function renderLex2c() {
+      const container = document.getElementById('lex-2c-container');
+      const inputs = getActiveStudent().data.lex2cInputs;
+      container.innerHTML = '';
+
+      LEX_2C_ITEMS.forEach((item, idx) => {
+        const val = inputs[idx] || '';
+        const row = document.createElement('div');
+        row.className = 'p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5';
+        row.innerHTML = `
+          <div class="text-sm sm:text-base text-slate-800 flex flex-wrap items-center gap-1.5">
+            <span>${item.before}</span>
+            <input type="text" id="in2c-${idx}" value="${val.replace(/"/g, '&quot;')}" oninput="save2cInput(${idx}, this.value)" class="px-3 py-1 w-36 rounded-lg border border-slate-300 bg-white text-sm font-semibold focus:border-[#0d9488] outline-none" placeholder="..." />
+            <span>${item.after}</span>
+            <button onclick="toggle2cHint(${idx})" class="ml-auto px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-amber-300 text-amber-800 text-[11px] font-bold transition no-print">Dammi la prima lettera</button>
+          </div>
+          <div id="hint-2c-${idx}" class="hidden text-xs text-amber-800 font-medium pl-1">💡 ${item.hint}</div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function save2cInput(idx, val) {
+      getActiveStudent().data.lex2cInputs[idx] = val;
+      saveAppState();
+    }
+
+    function toggle2cHint(idx) {
+      document.getElementById(`hint-2c-${idx}`).classList.toggle('hidden');
+      playTone('click');
+    }
+
+    function verify2c() {
+      let ok = 0;
+      LEX_2C_ITEMS.forEach((item, idx) => {
+        const input = document.getElementById(`in2c-${idx}`);
+        const val = input.value.trim().toLowerCase();
+        const isCorrect = val === item.answer.toLowerCase();
+        input.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-red-500', 'bg-red-50');
+        if (isCorrect) {
+          input.classList.add('border-emerald-500', 'bg-emerald-50');
+          ok++;
+        } else {
+          input.classList.add('border-red-500', 'bg-red-50');
+        }
+      });
+
+      const fb = document.getElementById('lex-2c-feedback');
+      fb.classList.remove('hidden');
+      if (ok === LEX_2C_ITEMS.length) {
+        fb.className = 'p-4 rounded-2xl text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.textContent = `🎉 Eccellente! Hai completato correttamente ${ok} frasi su ${LEX_2C_ITEMS.length}.`;
+        playTone('success');
+      } else {
+        fb.className = 'p-4 rounded-2xl text-sm font-semibold bg-amber-50 border border-amber-200 text-amber-900';
+        fb.textContent = `Hai indovinato ${ok} frasi su ${LEX_2C_ITEMS.length}. Riprova quelle in rosso!`;
+        playTone('error');
+      }
+    }
+
+    /*************************************************************************
+     * 7. PAGINA 3: YOUTUBE IFRAME API (AUTO-PAUSE) & TIMELINE
+     *************************************************************************/
+    let ytPlayer = null;
+    let segmentEndTime = null;
+    let segmentLabel = '';
+    let ytMonitorInterval = null;
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('yt-player', {
+        videoId: 'vS6fWUTuyYI',
+        playerVars: {
+          rel: 0,
+          modestbranding: 1,
+          hl: 'it',
+          cc_lang_pref: 'it'
+        }
+      });
+    }
+
+    function playVideoSegment(startSec, endSec, label) {
+      if (!ytPlayer || typeof ytPlayer.seekTo !== 'function') return;
+      segmentEndTime = endSec;
+      segmentLabel = label;
+      ytPlayer.seekTo(startSec, true);
+      ytPlayer.playVideo();
+
+      const banner = document.getElementById('video-status-banner');
+      banner.classList.remove('hidden');
+      banner.textContent = `▶ Riproduzione ${label}: il video si fermerà automaticamente al minuto ${formatSec(endSec)}.`;
+
+      clearInterval(ytMonitorInterval);
+      ytMonitorInterval = setInterval(() => {
+        if (ytPlayer && typeof ytPlayer.getCurrentTime === 'function' && segmentEndTime !== null) {
+          const cur = ytPlayer.getCurrentTime();
+          if (cur >= segmentEndTime) {
+            ytPlayer.pauseVideo();
+            clearInterval(ytMonitorInterval);
+            banner.textContent = `⏸ Fine della ${segmentLabel} (${formatSec(segmentEndTime)}). Ora completa gli esercizi corrispondenti!`;
+            segmentEndTime = null;
+            playTone('click');
+          }
+        }
+      }, 400);
+    }
+
+    function jumpToSecond(sec) {
+      if (!ytPlayer || typeof ytPlayer.seekTo !== 'function') return;
+      segmentEndTime = null;
+      clearInterval(ytMonitorInterval);
+      ytPlayer.seekTo(sec, true);
+      ytPlayer.playVideo();
+      const banner = document.getElementById('video-status-banner');
+      banner.classList.remove('hidden');
+      banner.textContent = `▶ Riascolto dal minuto ${formatSec(sec)}...`;
+    }
+
+    function pauseVideo() {
+      if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo();
+      clearInterval(ytMonitorInterval);
+    }
+
+    function formatSec(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function saveVideoInputs() {
+      const v = getActiveStudent().data.video;
+      v.t3a_medicina = document.getElementById('t3a-medicina').value;
+      v.t3a_belgio = document.getElementById('t3a-belgio').value;
+      v.q3b_1 = document.getElementById('q3b-1').value;
+      v.q3b_2 = document.getElementById('q3b-2').value;
+      v.t3c_ny = document.getElementById('t3c-ny').value;
+      v.t3c_1954 = document.getElementById('t3c-1954').value;
+      v.t3c_nobel = document.getElementById('t3c-nobel').value;
+      v.t3c_2012 = document.getElementById('t3c-2012').value;
+      v.q3d_1 = document.getElementById('q3d-1').value;
+      v.q3d_2 = document.getElementById('q3d-2').value;
+      saveAppState();
+    }
+
+    function markInput(id, ok) {
+      const el = document.getElementById(id);
+      el.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-red-500', 'bg-red-50');
+      el.classList.add(ok ? 'border-emerald-500' : 'border-red-500', ok ? 'bg-emerald-50' : 'bg-red-50');
+    }
+
+    function verify3a() {
+      const m = document.getElementById('t3a-medicina').value.trim().toLowerCase() === 'medicina';
+      const b = document.getElementById('t3a-belgio').value.trim().toLowerCase() === 'belgio';
+      markInput('t3a-medicina', m);
+      markInput('t3a-belgio', b);
+      document.getElementById('replay-3a-1').classList.remove('hidden');
+      document.getElementById('replay-3a-2').classList.remove('hidden');
+      playTone(m && b ? 'success' : 'error');
+    }
+
+    function verify3c() {
+      const ny = document.getElementById('t3c-ny').value.trim().toLowerCase().includes('new york');
+      const y54 = document.getElementById('t3c-1954').value.trim() === '1954';
+      const nb = document.getElementById('t3c-nobel').value.trim().toLowerCase() === 'nobel';
+      const y12 = document.getElementById('t3c-2012').value.trim() === '2012';
+      markInput('t3c-ny', ny);
+      markInput('t3c-1954', y54);
+      markInput('t3c-nobel', nb);
+      markInput('t3c-2012', y12);
+      ['replay-3c-1', 'replay-3c-2', 'replay-3c-3', 'replay-3c-4'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+      playTone(ny && y54 && nb && y12 ? 'success' : 'error');
+    }
+
+    function reveal3Model(key) {
+      document.getElementById(`model-${key}`).classList.remove('hidden');
+      document.getElementById(`replay-${key}`).classList.remove('hidden');
+      playTone('click');
+    }
+
+    /*************************************************************************
+     * 8. PAGINA 4: BIOGRAFIA CLICCABILE & GRAMMATICA
+     *************************************************************************/
+    function initBioTokens() {
+      document.querySelectorAll('.time-token').forEach(tok => {
+        tok.addEventListener('click', () => {
+          const id = tok.dataset.id;
+          const cat = tok.dataset.cat;
+          const found = getActiveStudent().data.bioFound;
+          if (!found.includes(id)) {
+            found.push(id);
+            saveAppState();
+            playTone('success');
+            tok.classList.add(`found-${cat}`);
+            updateBioCounter();
+          }
+        });
+      });
+    }
+
+    function updateBioCounter() {
+      const found = getActiveStudent().data.bioFound;
+      document.getElementById('bio-counter').textContent = `Espressioni trovate: ${found.length} / 14`;
+      document.querySelectorAll('.time-token').forEach(tok => {
+        const id = tok.dataset.id;
+        const cat = tok.dataset.cat;
+        tok.classList.remove('found-data', 'found-eta', 'found-vita', 'found-periodo', 'found-dopo');
+        if (found.includes(id)) tok.classList.add(`found-${cat}`);
+      });
+      document.getElementById('bio-complete-banner').classList.toggle('hidden', found.length < 14);
+    }
+
+    function saveGramInputs() {
+      const d = getActiveStudent().data;
+      ['s5a-1', 's5a-2', 's5a-3', 's5a-4a', 's5a-4b', 's5a-5'].forEach(id => {
+        d.gram5a[id] = document.getElementById(id).value;
+      });
+      ['s5b-1', 's5b-2', 's5b-3a', 's5b-3b', 's5b-4a', 's5b-4b', 's5b-5a', 's5b-5b'].forEach(id => {
+        d.gram5b[id] = document.getElementById(id).value;
+      });
+      saveAppState();
+    }
+
+    function verify5a() {
+      const ans = { 's5a-1': 'nel', 's5a-2': 'a', 's5a-3': 'da', 's5a-4a': 'dal', 's5a-4b': 'al', 's5a-5': 'dopo' };
+      let ok = 0;
+      const keys = Object.keys(ans);
+      keys.forEach(id => {
+        const isOk = document.getElementById(id).value === ans[id];
+        markInput(id, isOk);
+        if (isOk) ok++;
+      });
+      const fb = document.getElementById('gram-5a-feedback');
+      fb.classList.remove('hidden');
+      fb.className = ok === keys.length
+        ? 'p-4 rounded-2xl text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-900'
+        : 'p-4 rounded-2xl text-sm font-semibold bg-amber-50 border border-amber-200 text-amber-900';
+      fb.textContent = ok === keys.length
+        ? '🎉 Perfetto! Hai ricostruito la regola correttamente (6/6).'
+        : `Corrette: ${ok}/${keys.length}. Rivedi le preposizioni in rosso.`;
+      playTone(ok === keys.length ? 'success' : 'error');
+    }
+
+    function verify5b() {
+      const ans = {
+        's5b-1': 'nel', 's5b-2': 'da',
+        's5b-3a': 'nel', 's5b-3b': 'dopo',
+        's5b-4a': 'dal', 's5b-4b': 'al',
+        's5b-5a': 'nel', 's5b-5b': 'a'
+      };
+      let ok = 0;
+      const keys = Object.keys(ans);
+      keys.forEach(id => {
+        const isOk = document.getElementById(id).value.toLowerCase() === ans[id];
+        markInput(id, isOk);
+        if (isOk) ok++;
+      });
+      const fb = document.getElementById('gram-5b-feedback');
+      fb.classList.remove('hidden');
+      fb.className = ok === keys.length
+        ? 'p-4 rounded-2xl text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-900'
+        : 'p-4 rounded-2xl text-sm font-semibold bg-amber-50 border border-amber-200 text-amber-900';
+      fb.textContent = ok === keys.length
+        ? '🎉 Ottimo lavoro! Tutte le espressioni su Renato Dulbecco sono corrette (8/8).'
+        : `Corrette: ${ok}/${keys.length}. Controlla i campi in rosso.`;
+      playTone(ok === keys.length ? 'success' : 'error');
+    }
+
+    /*************************************************************************
+     * 9. PAGINA 5: PRODUZIONE FINALE (150 words & expression detector)
+     *************************************************************************/
+    function saveFinalBio() {
+      const d = getActiveStudent().data;
+      d.finalBioTitle = document.getElementById('bio-title-input').value;
+      d.finalBioText = document.getElementById('final-bio-textarea').value;
+      saveAppState();
+      updateFinalBioMetrics();
+    }
+
+    function updateFinalBioMetrics() {
+      const text = document.getElementById('final-bio-textarea').value;
+      const trimmed = text.trim();
+      const words = trimmed === '' ? 0 : trimmed.split(/\s+/).length;
+      const pct = Math.min(100, Math.round((words / 150) * 100));
+      const remaining = Math.max(0, 150 - words);
+
+      const label = document.getElementById('word-count-label');
+      const bar = document.getElementById('word-count-bar');
+      const pctEl = document.getElementById('word-count-pct');
+      const pdfBtn = document.getElementById('download-bio-pdf-btn');
+
+      pctEl.textContent = `${pct}%`;
+      bar.style.width = `${pct}%`;
+
+      if (words >= 150) {
+        label.textContent = `Parole: ${words} / 150 — Obiettivo raggiunto! ✓`;
+        bar.className = 'h-full bg-emerald-500 rounded-full transition-all duration-300';
+        pdfBtn.disabled = false;
+        pdfBtn.className = 'px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md transition flex items-center gap-2 cursor-pointer';
+        pdfBtn.innerHTML = '📄 Scarica il PDF della biografia';
+      } else {
+        label.textContent = `Parole: ${words} / 150 — Mancano ancora ${remaining} parole`;
+        bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
+        pdfBtn.disabled = true;
+        pdfBtn.className = 'px-6 py-3 rounded-xl bg-slate-300 text-slate-500 text-sm font-bold cursor-not-allowed transition flex items-center gap-2';
+        pdfBtn.innerHTML = `🔒 Scarica il PDF della biografia (mancano ${remaining} parole)`;
+      }
+
+      // Real-time Expression Detector
+      const checks = [
+        { id: 'chip-nel', ok: /\bnel\s+\d{4}\b|\bnel\b/i.test(text) },
+        { id: 'chip-a', ok: /\ba\s+\d+\s+anni\b/i.test(text) },
+        { id: 'chip-da', ok: /\bda\s+(giovane|ragazzo|ragazza|bambino|bambina|anziano|anziana|vecchio|vecchia|adulto|adulta|piccolo|piccola)\b/i.test(text) },
+        { id: 'chip-dalal', ok: /\bdal\b[\s\S]*?\bal\b/i.test(text) },
+        { id: 'chip-dopo', ok: /\bdopo\b/i.test(text) }
+      ];
+
+      let foundCount = 0;
+      checks.forEach(c => {
+        const chip = document.getElementById(c.id);
+        if (c.ok) {
+          foundCount++;
+          chip.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white shadow-sm transition';
+        } else {
+          chip.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-600 transition';
+        }
+      });
+      document.getElementById('detector-count').textContent = `${foundCount} / 5 usate`;
+    }
+
+    function copyFinalBio() {
+      const title = document.getElementById('bio-title-input').value.trim();
+      const body = document.getElementById('final-bio-textarea').value;
+      const fullText = title ? `${title}\n\n${body}` : body;
+
+      const tmp = document.createElement('textarea');
+      tmp.value = fullText;
+      document.body.appendChild(tmp);
+      tmp.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('copy-toast');
+        toast.classList.remove('hidden');
+        playTone('success');
+        setTimeout(() => toast.classList.add('hidden'), 2000);
+      } catch (e) {}
+      document.body.removeChild(tmp);
+    }
+
+    /*************************************************************************
+     * 10. SYNC ACTIVE STUDENT DATA INTO ALL DOM FIELDS
+     *************************************************************************/
+    function loadStudentIntoUI() {
+      const d = getActiveStudent().data;
+
+      // Page 1
+      document.getElementById('warmup-notes').value = d.warmupNotes || '';
+      renderFavoriteHypotheses();
+
+      // Page 2
+      selectedExprId = null;
+      document.getElementById('lex-2a-feedback').classList.add('hidden');
+      document.getElementById('lex-2a-notes').classList.toggle('hidden', !d.lex2aVerified);
+      renderLex2a();
+      renderLex2b();
+      renderLex2c();
+
+      // Page 3
+      const v = d.video;
+      document.getElementById('t3a-medicina').value = v.t3a_medicina || '';
+      document.getElementById('t3a-belgio').value = v.t3a_belgio || '';
+      document.getElementById('q3b-1').value = v.q3b_1 || '';
+      document.getElementById('q3b-2').value = v.q3b_2 || '';
+      document.getElementById('t3c-ny').value = v.t3c_ny || '';
+      document.getElementById('t3c-1954').value = v.t3c_1954 || '';
+      document.getElementById('t3c-nobel').value = v.t3c_nobel || '';
+      document.getElementById('t3c-2012').value = v.t3c_2012 || '';
+      document.getElementById('q3d-1').value = v.q3d_1 || '';
+      document.getElementById('q3d_2' in v ? 'q3d-2' : 'q3d-2').value = v.q3d_2 || '';
+      renderPage3HypothesesReminder();
+
+      // Page 4
+      updateBioCounter();
+      ['s5a-1', 's5a-2', 's5a-3', 's5a-4a', 's5a-4b', 's5a-5'].forEach(id => {
+        document.getElementById(id).value = d.gram5a[id] || '';
+        document.getElementById(id).classList.remove('border-emerald-500', 'bg-emerald-50', 'border-red-500', 'bg-red-50');
+      });
+      ['s5b-1', 's5b-2', 's5b-3a', 's5b-3b', 's5b-4a', 's5b-4b', 's5b-5a', 's5b-5b'].forEach(id => {
+        document.getElementById(id).value = d.gram5b[id] || '';
+        document.getElementById(id).classList.remove('border-emerald-500', 'bg-emerald-50', 'border-red-500', 'bg-red-50');
+      });
+      document.getElementById('gram-5a-feedback').classList.add('hidden');
+      document.getElementById('gram-5b-feedback').classList.add('hidden');
+
+      // Page 5
+      document.getElementById('bio-title-input').value = d.finalBioTitle || '';
+      document.getElementById('final-bio-textarea').value = d.finalBioText || '';
+      updateFinalBioMetrics();
+
+      renderPageNav();
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAppState();
+      renderWarmupImages();
+      initBioTokens();
+      renderStudentTabs();
+      loadStudentIntoUI();
+      goToPage(0);
+    });
+  </script>
+</body>
+</html>
